@@ -1,0 +1,34 @@
+@model List<CoffeeCompany.Models.Product>
+@{
+    ViewData["Title"] = "Products";
+}
+
+<div class="page-header">
+    <div class="container">
+        <h1>Our Premium Coffee Collection</h1>
+        <p>Handpicked from the world's finest coffee regions</p>
+    </div>
+</div>
+
+<section class="products-section">
+    <div class="container">
+        <div class="products-grid">
+            @foreach (var product in Model)
+            {
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="placeholder-image">☕</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>@product.Name</h3>
+                        <p class="product-description">@product.Description</p>
+                        <div class="product-footer">
+                            <span class="price">$@product.Price</span>
+                            <button class="btn btn-add-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
